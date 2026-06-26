@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dhanush Kumar — UI/UX Designer & Creative Developer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0A0A0F;
+            --bg2: #111118;
+            --card: #14141E;
+            --border: #1E1E30;
+            --violet: #7C3AED;
+            --cyan: #00D4FF;
+            --white: #F0EEF8;
+            --muted: #7070A0;
+            --accent2: #FF3D6E;
+            --radius: 12px;
+            --font-d: 'Space Grotesk', sans-serif;
+            --font-b: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: var(--font-b);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ─── CUSTOM CURSOR ─── */
+        #cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--cyan);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width .15s, height .15s, background .2s;
+            mix-blend-mode: screen;
+        }
+
+        #cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(0, 212, 255, .4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform .08s linear, width .3s, height .3s, border-color .2s;
+        }
+
+        body:has(a:hover) #cursor,
+        body:has(button:hover) #cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--violet);
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--violet);
+            border-radius: 4px;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(10, 10, 15, .95) 0%, transparent 100%);
+            backdrop-filter: blur(0px);
+            transition: background .4s, backdrop-filter .4s, padding .3s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 15, .92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 60px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-d);
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: .05em;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: .825rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .nav-cta {
+            border: 1px solid var(--violet);
+            color: var(--white);
+            background: transparent;
+            padding: 9px 22px;
+            border-radius: 6px;
+            font-family: var(--font-d);
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--violet);
+            color: var(--white);
+        }
+
+        /* ─── HERO ─── */
+        #hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .hero-eyebrow {
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            border: 1px solid rgba(0, 212, 255, .25);
+            padding: 6px 20px;
+            border-radius: 100px;
+            background: rgba(0, 212, 255, .06);
+        }
+
+        .hero-name {
+            font-family: var(--font-d);
+            font-size: clamp(3.2rem, 8vw, 7.5rem);
+            font-weight: 700;
+            line-height: .95;
+            letter-spacing: -.03em;
+            background: linear-gradient(135deg, var(--white) 30%, var(--muted) 100%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-name .accent {
+            -webkit-text-fill-color: var(--cyan);
+        }
+
+        .hero-title {
+            font-family: var(--font-d);
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: .04em;
+        }
+
+        .hero-title strong {
+            color: var(--violet);
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--violet);
+            color: var(--white);
+            padding: 14px 34px;
+            border-radius: 8px;
+            font-family: var(--font-d);
+            font-weight: 600;
+            font-size: .9rem;
+            letter-spacing: .06em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity .2s, transform .2s, box-shadow .2s;
+            box-shadow: 0 0 28px rgba(124, 58, 237, .35);
+        }
+
+        .btn-primary:hover {
+            opacity: .9;
+            transform: translateY(-2px);
+            box-shadow: 0 0 48px rgba(124, 58, 237, .6);
+        }
+
+        .btn-reel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-family: var(--font-d);
+            font-weight: 500;
+            font-size: .9rem;
+            background: rgba(255, 255, 255, .04);
+            cursor: pointer;
+            transition: border-color .2s, background .2s, transform .2s;
+            text-decoration: none;
+        }
+
+        .btn-reel:hover {
+            border-color: var(--cyan);
+            background: rgba(0, 212, 255, .06);
+            transform: translateY(-2px);
+        }
+
+        .reel-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .reel-icon svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--bg);
+            margin-left: 2px;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: .7rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to bottom, var(--muted), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: .3
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        /* ─── SECTION BASE ─── */
+        section {
+            padding: 110px 60px;
+        }
+
+        .section-label {
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--violet);
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-family: var(--font-d);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -.02em;
+            margin-bottom: 18px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        .max-w {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ─── MARQUEE ─── */
+        .marquee-wrap {
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            background: var(--bg2);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 60px;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            font-family: var(--font-d);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .marquee-item::after {
+            content: '◆';
+            color: var(--violet);
+            font-size: .5rem;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ─── WORK FILTER ─── */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 52px;
+        }
+
+        .filter-btn {
+            padding: 9px 22px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: var(--font-b);
+            font-size: .8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--violet);
+            border-color: var(--violet);
+            color: var(--white);
+        }
+
+        /* ─── PROJECT GRID ─── */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--violet);
+            box-shadow: 0 20px 60px rgba(124, 58, 237, .2);
+        }
+
+        .card-thumb {
+            position: relative;
+            width: 100%;
+            padding-top: 62%;
+            overflow: hidden;
+            background: #0D0D1A;
+        }
+
+        .card-thumb-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .5s;
+        }
+
+        .project-card:hover .card-thumb-inner {
+            transform: scale(1.04);
+        }
+
+        .card-thumb-inner svg {
+            width: 52px;
+            height: 52px;
+            opacity: .12;
+        }
+
+        .card-thumb-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 15, .95) 0%, transparent 50%);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(124, 58, 237, .85);
+            color: var(--white);
+            font-size: .65rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 100px;
+        }
+
+        .card-body {
+            padding: 22px 24px 26px;
+        }
+
+        .card-title {
+            font-family: var(--font-d);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-meta {
+            font-size: .8rem;
+            color: var(--muted);
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .card-arrow {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: background .2s, border-color .2s, color .2s;
+        }
+
+        .project-card:hover .card-arrow {
+            background: var(--violet);
+            border-color: var(--violet);
+            color: var(--white);
+        }
+
+        /* ─── CARD PLACEHOLDER GRADIENTS ─── */
+        .grad-1 {
+            background: linear-gradient(135deg, #1a0a2e 0%, #0d1a3a 100%);
+        }
+
+        .grad-2 {
+            background: linear-gradient(135deg, #0a1a1a 0%, #0a2020 100%);
+        }
+
+        .grad-3 {
+            background: linear-gradient(135deg, #1a100a 0%, #2a1a0a 100%);
+        }
+
+        .grad-4 {
+            background: linear-gradient(135deg, #0f0a1a 0%, #1a0f2e 100%);
+        }
+
+        .grad-5 {
+            background: linear-gradient(135deg, #0a0f1a 0%, #0a1525 100%);
+        }
+
+        .grad-6 {
+            background: linear-gradient(135deg, #1a0a14 0%, #2e0a1a 100%);
+        }
+
+        /* Mesh-style decorative renders in card thumbs */
+        .card-render {
+            position: absolute;
+            inset: 0;
+            opacity: .5;
+        }
+
+        /* ─── ABOUT ─── */
+        #about {
+            background: var(--bg2);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .about-avatar {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 3/4;
+            border-radius: 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .avatar-placeholder {
+            font-family: var(--font-d);
+            font-size: 6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--violet), var(--cyan));
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -.05em;
+        }
+
+        .avatar-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(124, 58, 237, .15);
+            border: 1px solid rgba(124, 58, 237, .4);
+            backdrop-filter: blur(12px);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .avatar-badge-title {
+            font-size: .7rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .avatar-badge-sub {
+            font-size: .8rem;
+            color: var(--white);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .about-bio {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        .about-bio strong {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .skill-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 14px 18px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-size: .85rem;
+            font-weight: 500;
+        }
+
+        .skill-bar-wrap {
+            width: 90px;
+            height: 3px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(to right, var(--violet), var(--cyan));
+        }
+
+        .avail-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .avail-tag {
+            padding: 7px 18px;
+            border-radius: 100px;
+            font-size: .78rem;
+            font-weight: 500;
+            border: 1px solid;
+        }
+
+        .avail-tag.green {
+            border-color: #22c55e;
+            color: #22c55e;
+            background: rgba(34, 197, 94, .08);
+        }
+
+        .avail-tag.yellow {
+            border-color: #eab308;
+            color: #eab308;
+            background: rgba(234, 179, 8, .08);
+        }
+
+        .avail-tag.violet {
+            border-color: var(--violet);
+            color: var(--violet);
+            background: rgba(124, 58, 237, .08);
+        }
+
+        /* ─── SOFTWARE STACK ─── */
+        .stack-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .stack-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: .8rem;
+            font-weight: 500;
+            transition: border-color .2s;
+        }
+
+        .stack-chip:hover {
+            border-color: var(--violet);
+        }
+
+        .chip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        /* ─── CONTACT ─── */
+        #contact {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(124, 58, 237, .12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-inner {
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .contact-email {
+            font-family: var(--font-d);
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .contact-email:hover {
+            color: var(--cyan);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-btn {
+            width: 46px;
+            height: 46px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card);
+            color: var(--muted);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color .2s, color .2s, background .2s;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: rgba(0, 212, 255, .06);
+        }
+
+        .commission-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .3);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: .8rem;
+            font-weight: 500;
+            color: #22c55e;
+        }
+
+        .commission-dot {
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: blink 2s ease infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        /* ─── PROJECT MODAL ─── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 10, .9);
+            z-index: 5000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 40px 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-box {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 860px;
+            padding: 48px;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform .35s;
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 1.1rem;
+            transition: color .2s, border-color .2s;
+        }
+
+        .modal-close:hover {
+            color: var(--white);
+            border-color: var(--accent2);
+        }
+
+        .modal-hero {
+            width: 100%;
+            aspect-ratio: 16/7;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 36px;
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .modal-meta-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .modal-meta-pill {
+            padding: 5px 14px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            font-size: .75rem;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .modal-meta-pill span {
+            color: var(--white);
+        }
+
+        .modal-section-title {
+            font-family: var(--font-d);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cyan);
+            margin-bottom: 12px;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+
+        .modal-text {
+            color: var(--muted);
+            font-size: .95rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .modal-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .modal-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .modal-link.figma {
+            background: rgba(124, 58, 237, .15);
+            border: 1px solid var(--violet);
+            color: var(--violet);
+        }
+
+        .modal-link.live {
+            background: rgba(0, 212, 255, .1);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+        }
+
+        .modal-link.github {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--border);
+            color: var(--white);
+        }
+
+        .modal-wip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .wip-frame {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .7rem;
+            color: var(--muted);
+            text-align: center;
+            padding: 12px;
+        }
+
+        /* ─── SHOWREEL MODAL ─── */
+        .reel-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            z-index: 6000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+        }
+
+        .reel-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .reel-inner {
+            width: 90vw;
+            max-width: 900px;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transform: scale(.95);
+            transition: transform .3s;
+        }
+
+        .reel-overlay.open .reel-inner {
+            transform: scale(1);
+        }
+
+        .reel-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .reel-title {
+            font-family: var(--font-d);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .reel-close {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: color .2s;
+        }
+
+        .reel-close:hover {
+            color: var(--white);
+        }
+
+        .reel-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+        }
+
+        .reel-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .reel-project-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .reel-project-list li {
+            font-size: .82rem;
+            color: var(--muted);
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .reel-project-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--violet);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: .78rem;
+            color: var(--muted);
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--cyan);
+        }
+
+        /* ─── DIVIDER ─── */
+        .divider {
+            width: 48px;
+            height: 2px;
+            background: linear-gradient(to right, var(--violet), var(--cyan));
+            margin-bottom: 40px;
+        }
+
+        /* ─── ANTI-GRAVITY STATS ─── */
+        .stats-row {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-top: 52px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-num {
+            font-family: var(--font-d);
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--white), var(--muted));
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-num sup {
+            font-size: 1.2rem;
+            -webkit-text-fill-color: var(--violet);
+        }
+
+        .stat-label {
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            nav.scrolled {
+                padding: 12px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 80px 24px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .modal-box {
+                padding: 28px 20px;
+            }
+
+            .modal-wip-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .marquee-track,
+            .scroll-line {
+                animation: none;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">DK<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-eyebrow">Available for Opportunities</div>
+            <h1 class="hero-name">
+                Dhanush<br><span class="accent">Kumar</span>
+            </h1>
+            <p class="hero-title">
+                <strong>UI/UX Designer</strong> &amp; Creative Developer<br>
+                Crafting interfaces that feel like gravity doesn't exist
+            </p>
+            <div class="hero-actions">
+                <a href="#work" class="btn-primary">Explore Work</a>
+                <button class="btn-reel" onclick="openReel()">
+                    <div class="reel-icon">
+                        <svg viewBox="0 0 16 16">
+                            <polygon points="4,2 14,8 4,14" />
+                        </svg>
+                    </div>
+                    View Showreel
+                </button>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="scroll-line"></div>
+            Scroll
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+        <div class="marquee-track" id="marqueeTrack">
+            <span class="marquee-item">UI/UX Design</span>
+            <span class="marquee-item">Figma</span>
+            <span class="marquee-item">Flutter</span>
+            <span class="marquee-item">ReactJS</span>
+            <span class="marquee-item">Design Systems</span>
+            <span class="marquee-item">Prototyping</span>
+            <span class="marquee-item">Firebase</span>
+            <span class="marquee-item">Wireframing</span>
+            <span class="marquee-item">Motion Design</span>
+            <span class="marquee-item">Visual Hierarchy</span>
+            <span class="marquee-item">Color Theory</span>
+            <span class="marquee-item">Typography</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">UI/UX Design</span>
+            <span class="marquee-item">Figma</span>
+            <span class="marquee-item">Flutter</span>
+            <span class="marquee-item">ReactJS</span>
+            <span class="marquee-item">Design Systems</span>
+            <span class="marquee-item">Prototyping</span>
+            <span class="marquee-item">Firebase</span>
+            <span class="marquee-item">Wireframing</span>
+            <span class="marquee-item">Motion Design</span>
+            <span class="marquee-item">Visual Hierarchy</span>
+            <span class="marquee-item">Color Theory</span>
+            <span class="marquee-item">Typography</span>
+        </div>
+    </div>
+
+    <!-- WORK -->
+    <section id="work">
+        <div class="max-w">
+            <div class="section-label">Selected Work</div>
+            <h2 class="section-title">Projects That<br>Defy the Ordinary</h2>
+            <div class="divider"></div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Work</button>
+                <button class="filter-btn" data-filter="uiux">UI/UX Design</button>
+                <button class="filter-btn" data-filter="mobile">Mobile App</button>
+                <button class="filter-btn" data-filter="web">Web Design</button>
+                <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+                <button class="filter-btn" data-filter="personal">Personal</button>
+            </div>
+
+            <div class="project-grid">
+
+                <!-- ShareNear -->
+                <div class="project-card" data-cat="mobile personal" onclick="openProject('sharenear')">
+                    <div class="card-thumb grad-1">
+                        <div class="card-render">
+                            <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%">
+                                <defs>
+                                    <radialGradient id="g1" cx="50%" cy="50%" r="60%">
+                                        <stop offset="0%" stop-color="#7C3AED" stop-opacity=".6" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="400" height="240" fill="url(#g1)" />
+                                <rect x="140" y="30" width="120" height="210" rx="16" fill="none" stroke="#7C3AED"
+                                    stroke-width="1.5" stroke-opacity=".5" />
+                                <rect x="152" y="50" width="96" height="60" rx="6" fill="#7C3AED" fill-opacity=".3" />
+                                <rect x="152" y="118" width="96" height="8" rx="4" fill="#00D4FF" fill-opacity=".4" />
+                                <rect x="152" y="132" width="60" height="6" rx="3" fill="#7070A0" fill-opacity=".5" />
+                                <rect x="152" y="148" width="96" height="60" rx="6" fill="#7C3AED" fill-opacity=".15" />
+                            </svg>
+                        </div>
+                        <div class="card-thumb-overlay"></div>
+                        <div class="card-tag">Mobile App</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">ShareNear</div>
+                        <div class="card-meta">Community Resource Sharing Platform &nbsp;·&nbsp; 2026</div>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </div>
+
+                <!-- Agentic Loop -->
+                <div class="project-card" data-cat="dashboard uiux web" onclick="openProject('agenticloop')">
+                    <div class="card-thumb grad-2">
+                        <div class="card-render">
+                            <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%">
+                                <defs>
+                                    <radialGradient id="g2" cx="30%" cy="50%" r="70%">
+                                        <stop offset="0%" stop-color="#00D4FF" stop-opacity=".4" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="400" height="240" fill="url(#g2)" />
+                                <rect x="20" y="20" width="360" height="200" rx="10" fill="none" stroke="#00D4FF"
+                                    stroke-width="1" stroke-opacity=".3" />
+                                <rect x="20" y="20" width="90" height="200" rx="10" fill="#00D4FF" fill-opacity=".04" />
+                                <rect x="32" y="40" width="66" height="8" rx="4" fill="#00D4FF" fill-opacity=".4" />
+                                <rect x="32" y="58" width="66" height="6" rx="3" fill="#7070A0" fill-opacity=".4" />
+                                <rect x="32" y="74" width="66" height="6" rx="3" fill="#7070A0" fill-opacity=".3" />
+                                <rect x="32" y="90" width="66" height="6" rx="3" fill="#7070A0" fill-opacity=".25" />
+                                <rect x="120" y="30" width="248" height="120" rx="6" fill="#00D4FF"
+                                    fill-opacity=".08" />
+                                <rect x="120" y="162" width="116" height="50" rx="6" fill="#00D4FF"
+                                    fill-opacity=".05" />
+                                <rect x="248" y="162" width="120" height="50" rx="6" fill="#7C3AED"
+                                    fill-opacity=".08" />
+                            </svg>
+                        </div>
+                        <div class="card-thumb-overlay"></div>
+                        <div class="card-tag">Dashboard</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Agentic Loop</div>
+                        <div class="card-meta">AI Chatbot Generation Platform &nbsp;·&nbsp; 2026</div>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </div>
+
+                <!-- Industrial E-Commerce -->
+                <div class="project-card" data-cat="dashboard web uiux" onclick="openProject('ecommerce')">
+                    <div class="card-thumb grad-3">
+                        <div class="card-render">
+                            <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%">
+                                <defs>
+                                    <radialGradient id="g3" cx="70%" cy="40%" r="60%">
+                                        <stop offset="0%" stop-color="#FF3D6E" stop-opacity=".35" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="400" height="240" fill="url(#g3)" />
+                                <!-- Desktop window -->
+                                <rect x="40" y="30" width="320" height="200" rx="8" fill="none" stroke="#FF3D6E"
+                                    stroke-width="1" stroke-opacity=".4" />
+                                <rect x="40" y="30" width="320" height="28" rx="8" fill="#FF3D6E" fill-opacity=".15" />
+                                <circle cx="58" cy="44" r="5" fill="#FF3D6E" fill-opacity=".5" />
+                                <circle cx="74" cy="44" r="5" fill="#eab308" fill-opacity=".4" />
+                                <circle cx="90" cy="44" r="5" fill="#22c55e" fill-opacity=".4" />
+                                <rect x="52" y="68" width="80" height="150" rx="4" fill="#FF3D6E" fill-opacity=".06" />
+                                <rect x="144" y="68" width="204" height="68" rx="4" fill="#FF3D6E" fill-opacity=".06" />
+                                <rect x="144" y="148" width="96" height="70" rx="4" fill="#7C3AED" fill-opacity=".08" />
+                                <rect x="252" y="148" width="96" height="70" rx="4" fill="#00D4FF" fill-opacity=".06" />
+                            </svg>
+                        </div>
+                        <div class="card-thumb-overlay"></div>
+                        <div class="card-tag">Web Design</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Industrial E-Commerce System</div>
+                        <div class="card-meta">Desktop Management Platform &nbsp;·&nbsp; 2025</div>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </div>
+
+                <!-- KLoop Design Work -->
+                <div class="project-card" data-cat="uiux web" onclick="openProject('kloop')">
+                    <div class="card-thumb grad-4">
+                        <div class="card-render">
+                            <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%">
+                                <defs>
+                                    <radialGradient id="g4" cx="50%" cy="50%" r="65%">
+                                        <stop offset="0%" stop-color="#7C3AED" stop-opacity=".45" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="400" height="240" fill="url(#g4)" />
+                                <rect x="30" y="30" width="340" height="40" rx="6" fill="#7C3AED" fill-opacity=".2" />
+                                <rect x="30" y="82" width="162" height="140" rx="6" fill="#7C3AED" fill-opacity=".1" />
+                                <rect x="204" y="82" width="166" height="64" rx="6" fill="#00D4FF" fill-opacity=".08" />
+                                <rect x="204" y="158" width="166" height="64" rx="6" fill="#7C3AED"
+                                    fill-opacity=".08" />
+                                <rect x="44" y="100" width="100" height="8" rx="4" fill="#7C3AED" fill-opacity=".6" />
+                                <rect x="44" y="116" width="130" height="5" rx="3" fill="#7070A0" fill-opacity=".4" />
+                                <rect x="44" y="130" width="110" height="5" rx="3" fill="#7070A0" fill-opacity=".3" />
+                            </svg>
+                        </div>
+                        <div class="card-thumb-overlay"></div>
+                        <div class="card-tag">UI/UX Design</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">KLoop Client Interfaces</div>
+                        <div class="card-meta">10+ Responsive Web & Desktop UIs &nbsp;·&nbsp; 2025–26</div>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </div>
+
+                <!-- Flutter App - Fellow Founder -->
+                <div class="project-card" data-cat="mobile" onclick="openProject('fellowfounder')">
+                    <div class="card-thumb grad-5">
+                        <div class="card-render">
+                            <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%">
+                                <defs>
+                                    <radialGradient id="g5" cx="50%" cy="50%" r="55%">
+                                        <stop offset="0%" stop-color="#00D4FF" stop-opacity=".3" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="400" height="240" fill="url(#g5)" />
+                                <rect x="120" y="20" width="80" height="145" rx="12" fill="none" stroke="#00D4FF"
+                                    stroke-width="1.5" stroke-opacity=".5" />
+                                <rect x="200" y="40" width="80" height="145" rx="12" fill="none" stroke="#00D4FF"
+                                    stroke-width="1.5" stroke-opacity=".3" />
+                                <rect x="280" y="60" width="80" height="145" rx="12" fill="none" stroke="#00D4FF"
+                                    stroke-width="1" stroke-opacity=".15" />
+                                <rect x="128" y="36" width="64" height="40" rx="4" fill="#00D4FF" fill-opacity=".15" />
+                                <rect x="128" y="84" width="64" height="5" rx="3" fill="#00D4FF" fill-opacity=".5" />
+                                <rect x="128" y="96" width="48" height="4" rx="2" fill="#7070A0" fill-opacity=".4" />
+                            </svg>
+                        </div>
+                        <div class="card-thumb-overlay"></div>
+                        <div class="card-tag">Mobile App</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Fellow Founder Flutter Apps</div>
+                        <div class="card-meta">3+ Cross-Platform Applications &nbsp;·&nbsp; 2025</div>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </div>
+
+                <!-- Personal Explorations -->
+                <div class="project-card" data-cat="personal uiux" onclick="openProject('personal')">
+                    <div class="card-thumb grad-6">
+                        <div class="card-render">
+                            <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:100%">
+                                <defs>
+                                    <radialGradient id="g6" cx="40%" cy="60%" r="65%">
+                                        <stop offset="0%" stop-color="#FF3D6E" stop-opacity=".3" />
+                                        <stop offset="60%" stop-color="#7C3AED" stop-opacity=".2" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+                                <rect width="400" height="240" fill="url(#g6)" />
+                                <polygon points="200,40 340,180 60,180" fill="none" stroke="#FF3D6E" stroke-width="1.5"
+                                    stroke-opacity=".4" />
+                                <polygon points="200,70 310,180 90,180" fill="none" stroke="#7C3AED" stroke-width="1"
+                                    stroke-opacity=".3" />
+                                <circle cx="200" cy="120" r="30" fill="none" stroke="#00D4FF" stroke-width="1"
+                                    stroke-opacity=".35" />
+                                <circle cx="200" cy="120" r="10" fill="#FF3D6E" fill-opacity=".3" />
+                            </svg>
+                        </div>
+                        <div class="card-thumb-overlay"></div>
+                        <div class="card-tag">Personal</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">Design Explorations</div>
+                        <div class="card-meta">Concept UI, Motion & Branding Studies &nbsp;·&nbsp; 2024–26</div>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </div>
+
+            </div><!-- /project-grid -->
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-num">10<sup>+</sup></div>
+                    <div class="stat-label">UI Screens Shipped</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">3<sup>+</sup></div>
+                    <div class="stat-label">Apps Developed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">2<sup>+</sup></div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">MCA</div>
+                    <div class="stat-label">Graduate 2026</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="max-w">
+            <div class="about-grid">
+                <div>
+                    <div class="about-avatar">
+                        <div class="avatar-placeholder">DK</div>
+                        <div class="avatar-badge">
+                            <div class="avatar-badge-title">Based in</div>
+                            <div class="avatar-badge-sub">Chennai, India 🇮🇳</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="section-label">About Me</div>
+                    <h2 class="section-title">Design is how it works,<br>not just how it looks.</h2>
+                    <div class="divider"></div>
+                    <p class="about-bio">
+                        I'm <strong>Dhanush Kumar</strong>, a UI/UX Designer and Creative Developer based in Chennai
+                        with a passion for crafting <strong>user-centered digital experiences</strong> that feel both
+                        intuitive and visually compelling. Currently completing my <strong>MCA at D.D.G.D. Vaishnav
+                            College</strong> (CGPA 8.4), I blend design thinking with front-end development to ship
+                        products that look great and work even better.
+                    </p>
+                    <p class="about-bio">
+                        At <strong>KLoop</strong>, I've designed 10+ responsive interfaces collaborating directly with
+                        dev teams to ensure pixel-perfect implementation. At <strong>Fellow Founder</strong>, I built
+                        and shipped Flutter applications with Firebase backends. I believe the best interfaces are the
+                        ones users never notice — they just work.
+                    </p>
+
+                    <div class="section-label" style="margin-top:32px">Software & Tools</div>
+                    <div class="stack-row" style="margin-bottom:28px">
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#00b5ff"></div>Figma
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#cc6699"></div>Adobe XD
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#31a8ff"></div>Photoshop
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#ff9a00"></div>Illustrator
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#54c5f8"></div>Flutter
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#61dafb"></div>ReactJS
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#f7941e"></div>Firebase
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#e44d26"></div>HTML/CSS
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#f7df1e"></div>Bootstrap
+                        </div>
+                        <div class="stack-chip">
+                            <div class="chip-dot" style="background:#3572a5"></div>Python
+                        </div>
+                    </div>
+
+                    <div class="section-label">Skills Proficiency</div>
+                    <div class="skills-grid" style="margin-top:12px">
+                        <div class="skill-item"><span class="skill-name">UI/UX Design</span>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar" style="width:95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item"><span class="skill-name">Figma</span>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar" style="width:92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item"><span class="skill-name">Flutter</span>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar" style="width:82%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item"><span class="skill-name">Prototyping</span>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar" style="width:90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item"><span class="skill-name">HTML/CSS</span>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar" style="width:85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item"><span class="skill-name">ReactJS</span>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar" style="width:72%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-label" style="margin-top:32px">Available For</div>
+                    <div class="avail-row" style="margin-top:12px">
+                        <div class="avail-tag green">✓ Freelance Projects</div>
+                        <div class="avail-tag yellow">◌ Full-time Roles</div>
+                        <div class="avail-tag violet">⬡ Collaborations</div>
+                    </div>
+
+                    <div class="section-label" style="margin-top:32px">Currently Exploring</div>
+                    <p style="color:var(--muted);font-size:.9rem;margin-top:8px;line-height:1.8">
+                        Motion design &amp; micro-interactions in Figma · WebGL interfaces · 3D in UI with Three.js ·
+                        Advanced design system architecture
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-glow"></div>
+        <div class="max-w contact-inner">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Let's Build Something<br>That Defies Gravity</h2>
+            <div class="commission-badge">
+                <div class="commission-dot"></div>
+                Open for opportunities
+            </div>
+            <a href="mailto:dhanushkumarr1508@gmail.com" class="contact-email">dhanushkumarr1508@gmail.com</a>
+            <div class="social-row">
+                <a href="https://github.com" target="_blank" class="social-btn" title="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+                <a href="https://behance.net" target="_blank" class="social-btn" title="Behance">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.336.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93a3.52 3.52 0 01-1.148 1.37c-.498.37-1.09.63-1.772.79-.68.17-1.41.25-2.19.25H0V4.503h6.938zm-.495 5.63c.595 0 1.077-.14 1.44-.43.36-.29.54-.75.54-1.38 0-.34-.062-.62-.19-.84a1.34 1.34 0 00-.512-.51 2.2 2.2 0 00-.744-.25 4.87 4.87 0 00-.898-.07H2.84v3.48h3.603zm.22 5.94c.335 0 .65-.03.947-.1a2.2 2.2 0 00.778-.33c.22-.16.4-.37.53-.64.13-.27.194-.61.194-1.03 0-.82-.226-1.4-.68-1.74-.454-.34-1.056-.51-1.81-.51H2.84v4.35h3.823zM17.706 18.9c.47.5 1.148.75 2.022.75.63 0 1.175-.16 1.63-.48.458-.32.743-.66.852-1.03h2.52c-.404 1.25-1.025 2.14-1.862 2.67-.835.53-1.85.8-3.04.8-.824 0-1.567-.13-2.23-.4a4.81 4.81 0 01-1.698-1.12 5.04 5.04 0 01-1.082-1.73c-.253-.67-.38-1.4-.38-2.19 0-.77.13-1.48.386-2.13a5.13 5.13 0 011.093-1.72 5.02 5.02 0 011.7-1.14c.66-.27 1.38-.4 2.16-.4.88 0 1.65.17 2.31.5a4.68 4.68 0 011.64 1.36c.44.58.755 1.24.945 1.99.19.75.264 1.54.22 2.38h-7.528c0 .94.24 1.63.71 2.13l-.158-.24zm3.536-5.68c-.38-.42-.96-.63-1.726-.63-.495 0-.91.08-1.24.25a2.47 2.47 0 00-.8.62 2.28 2.28 0 00-.43.82c-.09.3-.147.57-.166.82h5.03c-.105-.83-.35-1.46-.668-1.88zm-3.54-4.24h5.006V7.37h-5.006v1.61z" />
+                    </svg>
+                </a>
+                <a href="tel:+919940282826" class="social-btn" title="Phone">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                    </svg>
+                </a>
+            </div>
+            <p style="color:var(--muted);font-size:.82rem;margin-top:8px">+91 99402 82826 · Chennai, Tamil Nadu, India
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <span>© 2026 Dhanush Kumar. All rights reserved.</span>
+        <span>Designed & Developed with <span style="color:var(--accent2)">♥</span> in Chennai</span>
+        <span><a href="mailto:dhanushkumarr1508@gmail.com">dhanushkumarr1508@gmail.com</a></span>
+    </footer>
+
+    <!-- SHOWREEL MODAL -->
+    <div class="reel-overlay" id="reelOverlay">
+        <div class="reel-inner">
+            <div class="reel-header">
+                <div class="reel-title">Design Showreel — Dhanush Kumar</div>
+                <button class="reel-close" onclick="closeReel()">✕</button>
+            </div>
+            <div class="reel-video">
+                <!-- Replace src with your actual YouTube/Vimeo embed URL -->
+                <div style="text-align:center;padding:40px">
+                    <div style="font-family:var(--font-d);font-size:1.1rem;color:var(--white);margin-bottom:8px">
+                        Showreel Coming Soon</div>
+                    <div style="color:var(--muted);font-size:.82rem">Replace this with your YouTube or Vimeo embed URL
+                    </div>
+                    <div style="margin-top:20px;font-size:.75rem;color:var(--border)">
+                        &lt;iframe src="https://www.youtube.com/embed/YOUR_ID?autoplay=1" .../&gt;
+                    </div>
+                </div>
+            </div>
+            <div class="reel-footer">
+                <div
+                    style="font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">
+                    Projects Featured</div>
+                <ul class="reel-project-list">
+                    <li>ShareNear — Community Resource Sharing Platform</li>
+                    <li>Agentic Loop — AI Chatbot Dashboard</li>
+                    <li>Industrial E-Commerce Management System</li>
+                    <li>KLoop Client Responsive Interfaces</li>
+                    <li>Fellow Founder Flutter Applications</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT MODAL -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-box" id="modalBox">
+            <button class="modal-close" onclick="closeProject()">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ─── CURSOR ────────────────────────────────────────────────────────────────
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        function animCursor() {
+            cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+            rx += (mx - rx) * .12; ry += (my - ry) * .12;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animCursor);
+        }
+        animCursor();
+
+        // ─── NAV SCROLL ────────────────────────────────────────────────────────────
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+        });
+
+        // ─── ANTI-GRAVITY PARTICLE CANVAS ──────────────────────────────────────────
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let W, H, mouse = { x: -9999, y: -9999 };
+        const PARTICLE_COUNT = 130;
+        const LINE_DIST = 130;
+        const particles = [];
+
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+        class Particle {
+            constructor() { this.reset(true); }
+            reset(init) {
+                this.x = Math.random() * (init ? W : W);
+                this.y = Math.random() * (init ? H : H);
+                this.ox = this.x; this.oy = this.y;
+                this.vx = (Math.random() - .5) * .4;
+                this.vy = (Math.random() - .5) * .4;
+                this.r = Math.random() * 1.6 + .5;
+                this.alpha = Math.random() * .5 + .2;
+                this.hue = Math.random() > .7 ? 195 : 262; // cyan or violet
+            }
+            update() {
+                // Drift
+                this.x += this.vx; this.y += this.vy;
+                // Anti-gravity repulsion from mouse
+                const dx = this.x - mouse.x, dy = this.y - mouse.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 160) {
+                    const force = (160 - dist) / 160 * 1.8;
+                    this.x += (dx / dist) * force;
+                    this.y += (dy / dist) * force;
+                }
+                // Gentle return to original
+                this.x += (this.ox - this.x) * .003;
+                this.y += (this.oy - this.y) * .003;
+                // Wrap
+                if (this.x < 0) this.x = W; if (this.x > W) this.x = 0;
+                if (this.y < 0) this.y = H; if (this.y > H) this.y = 0;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue},90%,70%,${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    if (d < LINE_DIST) {
+                        const alpha = (1 - d / LINE_DIST) * .25;
+                        const hue = particles[i].hue === 262 ? '124,58,237' : '0,212,255';
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(${hue},${alpha})`;
+                        ctx.lineWidth = .8;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+            // Subtle vignette
+            const grad = ctx.createRadialGradient(W / 2, H / 2, H * .15, W / 2, H / 2, H * .9);
+            grad.addColorStop(0, 'rgba(10,10,15,0)');
+            grad.addColorStop(1, 'rgba(10,10,15,.65)');
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawLines();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ─── FILTER ────────────────────────────────────────────────────────────────
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.project-card').forEach(card => {
+                    const cats = card.dataset.cat || '';
+                    card.style.display = (filter === 'all' || cats.includes(filter)) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // ─── PROJECT DATA ────────────────────────────────────────────────────────────
+        const projects = {
+            sharenear: {
+                title: 'ShareNear',
+                year: '2026',
+                category: 'Mobile App · Personal Project',
+                role: 'UI/UX Design, Flutter Development, Firebase Integration',
+                software: 'Figma · Flutter · Firebase · Dart',
+                overview: 'ShareNear is a community resource sharing platform designed to make it easy for neighbours to share items, skills, and services within a local radius. The project involved end-to-end design and development — from initial wireframes and user flows to a fully functional Flutter application with real-time capabilities.',
+                process: 'Started with user research and competitive analysis to understand pain points in community sharing. Built low-fidelity wireframes, iterated on UX flows, then crafted a polished visual design system before development.',
+                wip: ['User Flow Mapping', 'Lo-fi Wireframes', 'Design System', 'Authentication Screens', 'Map Integration UI', 'Push Notification Design'],
+                figmaLink: '#', // Replace with your Figma link
+                liveLink: '#',  // Replace with your deployed link
+                githubLink: '#',
+                screens: '12+'
+            },
+            agenticloop: {
+                title: 'Agentic Loop',
+                year: '2026',
+                category: 'Dashboard · AI Platform',
+                role: 'UI/UX Design, Frontend Development',
+                software: 'Figma · ReactJS · HTML/CSS · Bootstrap',
+                overview: 'Agentic Loop is an AI chatbot generation platform with a modern, data-rich dashboard. The project required designing an intuitive interface that makes complex AI workflows feel simple — covering chatbot builder, analytics, deployment controls, and conversation monitoring in a unified experience.',
+                process: 'Designed component-first using a structured design system in Figma. Focused heavily on information architecture so users can navigate between chatbot creation, monitoring, and deployment without friction.',
+                wip: ['IA & Navigation Design', 'Component Library', 'Dashboard Wireframes', 'Dark Mode System', 'Responsive Breakpoints', 'Animation Specs'],
+                figmaLink: '#', // Replace with your Figma link
+                liveLink: '#',  // Replace with your deployed link
+                githubLink: '#',
+                screens: '12+'
+            },
+            ecommerce: {
+                title: 'Industrial E-Commerce System',
+                year: '2025',
+                category: 'Web Design · Desktop App',
+                role: 'UI/UX Design, Full Interface Design',
+                software: 'Figma · Adobe XD · HTML/CSS',
+                overview: 'A comprehensive desktop-based industrial e-commerce management system designed for B2B use cases. Covered the full admin experience — product management, inventory, orders, customers, analytics, and reporting — in a clean, efficient interface built for power users.',
+                process: 'Mapped all 14+ screens from a sitemap first, establishing consistent navigation patterns and component reuse. Each module was designed with data density and efficiency as primary goals, using tables, filters, and bulk-action patterns.',
+                wip: ['Sitemap & IA', 'Admin Dashboard', 'Product Management', 'Inventory Module', 'Analytics Views', 'Settings Screens'],
+                figmaLink: '#', // Replace with your Figma link
+                liveLink: '#',  // Replace with your deployed link
+                githubLink: '#',
+                screens: '14+'
+            },
+            kloop: {
+                title: 'KLoop Client Interfaces',
+                year: '2025–2026',
+                category: 'UI/UX Design · Professional',
+                role: 'Lead Designer, Design System Maintainer',
+                software: 'Figma · Adobe Photoshop',
+                overview: 'At KLoop, I designed 10+ responsive web and desktop interfaces across multiple client projects. Work spanned landing pages, dashboards, web apps, and multi-page responsive sites — all built with a focus on component reusability and developer hand-off clarity.',
+                process: 'Maintained a shared design system to ensure consistency across client projects. Worked closely with developers using Figma inspect and annotated spec sheets to guarantee accurate implementation.',
+                wip: ['Client Brief Analysis', 'Wireframe Sprints', 'Design System Tokens', 'Responsive Layouts', 'Dev Handoff Docs', 'QA Reviews'],
+                figmaLink: '#', // Replace with your Figma link
+                liveLink: '#',
+                githubLink: '#',
+                screens: '10+'
+            },
+            fellowfounder: {
+                title: 'Fellow Founder Flutter Apps',
+                year: '2025',
+                category: 'Mobile App · Internship',
+                role: 'Flutter Developer — Android & iOS',
+                software: 'Flutter · Firebase · Dart · BLoC · Provider',
+                overview: 'During my internship at Fellow Founder, I developed and enhanced 3+ Flutter applications for Android and iOS. Integrated Firebase Authentication and Firestore for real-time data sync, and implemented both Provider and BLoC state management patterns to improve scalability.',
+                process: 'Focused on clean architecture principles, separating UI, business logic, and data layers. Each app was optimized for performance across both platforms, with a consistent design language.',
+                wip: ['Architecture Planning', 'Auth Flows (Firebase)', 'State Management Setup', 'UI Implementation', 'Firestore Integration', 'Testing & QA'],
+                figmaLink: '#',
+                liveLink: '#',
+                githubLink: '#',
+                screens: '3+ Apps'
+            },
+            personal: {
+                title: 'Design Explorations',
+                year: '2024–2026',
+                category: 'Personal Projects',
+                role: 'Solo Designer & Developer',
+                software: 'Figma · Canva · Adobe Illustrator · Photoshop',
+                overview: 'A collection of personal design explorations including concept UI designs, motion and interaction experiments, branding studies, and typographic experiments. These projects serve as a creative laboratory to explore trends, test ideas, and develop aesthetic sensibilities outside of client constraints.',
+                process: 'No brief, no rules — just exploration. Daily UI challenges, redesign concepts, and experimental interfaces that push the boundaries of conventional product design.',
+                wip: ['Concept UI Screens', 'Icon Set Design', 'Color System Studies', 'Motion Prototypes', 'Branding Mockups', 'Typography Experiments'],
+                figmaLink: '#',
+                liveLink: '#',
+                githubLink: '#',
+                screens: 'Ongoing'
+            }
+        };
+
+        function openProject(id) {
+            const p = projects[id];
+            if (!p) return;
+            const wip = p.wip.map(w => `<div class="wip-frame">${w}</div>`).join('');
+            document.getElementById('modalContent').innerHTML = `
+    <div class="modal-hero grad-1">
+      <div style="text-align:center;padding:24px">
+        <div style="font-family:var(--font-d);font-size:2rem;font-weight:700;color:var(--white);margin-bottom:6px">${p.title}</div>
+        <div style="color:var(--muted);font-size:.85rem">${p.screens} screens designed</div>
+      </div>
+    </div>
+    <div class="modal-meta-row">
+      <div class="modal-meta-pill">Year: <span>${p.year}</span></div>
+      <div class="modal-meta-pill">Category: <span>${p.category}</span></div>
+      <div class="modal-meta-pill">Role: <span>${p.role}</span></div>
+    </div>
+    <div class="modal-section-title">Software Used</div>
+    <p class="modal-text" style="margin-bottom:20px">${p.software}</p>
+    <div class="modal-section-title">Project Overview</div>
+    <p class="modal-text">${p.overview}</p>
+    <div class="modal-section-title">Process</div>
+    <p class="modal-text">${p.process}</p>
+    <div class="modal-section-title">Work in Progress Shots</div>
+    <div class="modal-wip-grid">${wip}</div>
+    <div class="modal-section-title">Project Links</div>
+    <div class="modal-links">
+      <a href="${p.figmaLink}" target="_blank" class="modal-link figma">
+        <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 0 1-19 0z"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
+        View in Figma
+      </a>
+      <a href="${p.liveLink}" target="_blank" class="modal-link live">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Live Demo
+      </a>
+      <a href="${p.githubLink}" target="_blank" class="modal-link github">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  `;
+            document.getElementById('projectModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProject() {
+            document.getElementById('projectModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('projectModal').addEventListener('click', function (e) {
+            if (e.target === this) closeProject();
+        });
+
+        function openReel() {
+            document.getElementById('reelOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeReel() {
+            document.getElementById('reelOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('reelOverlay').addEventListener('click', function (e) {
+            if (e.target === this) closeReel();
+        });
+
+        // ESC to close
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeProject(); closeReel(); }
+        });
+
+        // ─── SCROLL REVEAL (lightweight) ──────────────────────────────────────────
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: .08 });
+
+        document.querySelectorAll('.project-card, .stat-item, .skill-item, .stack-chip').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity .55s ease, transform .55s ease';
+            io.observe(el);
+        });
+    </script>
+</body>
+
+</html>
