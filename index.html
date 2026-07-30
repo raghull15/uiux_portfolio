@@ -2,407 +2,414 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhanush Kumar — UI/UX Designer &amp; Creative Developer</title>
-    <meta name="description"
-        content="Portfolio of Dhanush Kumar, a Chennai-based UI/UX Designer and Creative Developer specializing in premium, responsive interfaces and cross-platform apps.">
-    <meta name="theme-color" content="#F8F7F2">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhanush Kumar — UI/UX Designer & Creative Developer</title>
+  <meta name="description"
+    content="Portfolio of Dhanush Kumar - UI/UX Designer and Creative Developer based in Chennai, India. Specializing in mobile apps, web interfaces, design systems, and frontend development.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 
 <body>
 
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"></div>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="nav-brand">DK.</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="hero-section" id="hero">
+    <div class="hero-heading-wrap fade-in">
+      <h1 class="hero-title hero-heading">HI, I'M DHANUSH</h1>
+    </div>
+    <div class="hero-portrait-container fade-in" id="heroPortrait">
+      <img src="d4.png" alt="Dhanush Kumar Portrait" class="hero-portrait-img">
 
-    <header>
-        <nav id="main-nav" class="nav" aria-label="Main Navigation">
-            <div class="max-w">
-                <a href="#" class="nav-brand">DK<span>.</span></a>
-
-                <button id="nav-toggle" class="nav-toggle" aria-label="Open Navigation Menu" aria-expanded="false"
-                    aria-controls="nav-menu">
-                    <span></span>
-                </button>
-
-                <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
-
-                <ul id="nav-menu" class="nav-menu">
-                    <li><a href="#work">Work</a></li>
-                    <li><a href="#journey">Journey</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-
-    <section class="hero" id="hero">
-        <div class="hero-content">
-            <h1 class="hero-heading">
-                Dhanush Kumar
-                <span class="accent-text">Creative Design</span>
-            </h1>
-            <p class="hero-sub">
-                <strong>UI/UX Designer</strong> &amp; Creative Developer.<br>
-                Crafting premium user interfaces that combine functional simplicity with refined design.
-            </p>
-            <div class="hero-actions">
-                <a href="#work" class="btn-primary">Explore Work</a>
-                <a href="#contact" class="btn-secondary">Get In Touch</a>
-            </div>
-        </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-            <span class="marquee-item">UI/UX Design</span>
-            <span class="marquee-item">Figma</span>
-            <span class="marquee-item">Flutter</span>
-            <span class="marquee-item">ReactJS</span>
-            <span class="marquee-item">Design Systems</span>
-            <span class="marquee-item">Prototyping</span>
-            <span class="marquee-item">Firebase</span>
-            <span class="marquee-item">Wireframing</span>
-            <span class="marquee-item">Motion Design</span>
-            <span class="marquee-item">Visual Hierarchy</span>
-            <span class="marquee-item">Color Theory</span>
-            <span class="marquee-item">Typography</span>
-            <span class="marquee-item">UI/UX Design</span>
-            <span class="marquee-item">Figma</span>
-            <span class="marquee-item">Flutter</span>
-            <span class="marquee-item">ReactJS</span>
-            <span class="marquee-item">Design Systems</span>
-            <span class="marquee-item">Prototyping</span>
-            <span class="marquee-item">Firebase</span>
-            <span class="marquee-item">Wireframing</span>
-            <span class="marquee-item">Motion Design</span>
-            <span class="marquee-item">Visual Hierarchy</span>
-            <span class="marquee-item">Color Theory</span>
-            <span class="marquee-item">Typography</span>
-        </div>
     </div>
 
-    <main>
-        <section id="work" class="section">
-            <div class="max-w">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">Selected Work</span>
-                    <h2 class="section-heading">Projects That<br>Defy the Ordinary</h2>
-                    <p class="section-desc">A collection of custom applications, dashboard systems, and design assets
-                        tailored to solve complex user problems.</p>
-                </div>
+    <div class="hero-bottom-bar fade-in">
+      <p class="hero-subtext">
+        A UI/UX DESIGNER & CREATIVE DEVELOPER DRIVEN BY CRAFTING STRIKING AND UNFORGETTABLE DIGITAL EXPERIENCES
+      </p>
+      <a href="mailto:dhanushkumarr1508@gmail.com" onclick="openContact(event)" class="btn-contact magnet-btn">Contact Me</a>
+    </div>
+  </section>
+  <section class="marquee-section" id="marquee">
+    <div class="marquee-row" id="marqueeRow1">
+      <div class="marquee-card"><img src="sharenear.png" alt="ShareNear"></div>
+      <div class="marquee-card"><img src="agentic.png" alt="Agentic Loop"></div>
+      <div class="marquee-card"><img src="pro-ducts.png" alt="Industrial E-Commerce"></div>
+      <div class="marquee-card"><img src="moi.png" alt="MOI"></div>
 
-                <div class="project-grid">
-
-                    <div class="project-card reveal" onclick="openProject('sharenear')" role="button" tabindex="0"
-                        aria-label="View project ShareNear details">
-                        <div class="card-thumb">
-                            <img src="sharenear.png" alt="ShareNear Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">01</span>
-                            <span class="card-tag">Mobile App</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">ShareNear</h3>
-                            <div class="card-meta">Community Resource Sharing Platform &nbsp;·&nbsp; 2026</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card reveal" onclick="openProject('agenticloop')" role="button" tabindex="0"
-                        aria-label="View project Agentic Loop details">
-                        <div class="card-thumb">
-                            <img src="agentic.png" alt="Agentic Loop Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">02</span>
-                            <span class="card-tag">Mobile & Web App</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Agentic Loop</h3>
-                            <div class="card-meta">AI Chatbot Generation Platform &nbsp;·&nbsp; 2026</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card reveal" onclick="openProject('ecommerce')" role="button" tabindex="0"
-                        aria-label="View project Industrial E-Commerce System details">
-                        <div class="card-thumb">
-                            <img src="pro-ducts.png " alt="Industrial E-Commerce Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">03</span>
-                            <span class="card-tag">Web Design</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Industrial E-Commerce System</h3>
-                            <div class="card-meta">Desktop Management Platform &nbsp;·&nbsp; 2025</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card reveal" onclick="openProject('kloop')" role="button" tabindex="0"
-                        aria-label="View project KLoop Client Interfaces details">
-                        <div class="card-thumb">
-                            <img src="civil.png" alt="KLoop Client Interfaces Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">04</span>
-                            <span class="card-tag">UI/UX Design</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">KLoop Client Interfaces</h3>
-                            <div class="card-meta">10+ Responsive Web UIs &nbsp;·&nbsp; 2025–26</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card reveal" onclick="openProject('fellowfounder')" role="button" tabindex="0"
-                        aria-label="View project Fellow Founder Flutter Apps details">
-                        <div class="card-thumb">
-                            <img src="fellow.png" alt="Fellow Founder Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">05</span>
-                            <span class="card-tag">Mobile App</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Fellow Founder Flutter Apps</h3>
-                            <div class="card-meta">3+ Cross-Platform Applications &nbsp;·&nbsp; 2025</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card reveal" onclick="openProject('shoplane')" role="button" tabindex="0"
-                        aria-label="View project ShopLane details">
-                        <div class="card-thumb">
-                            <img src="shoplane.png" alt="ShopLane Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">06</span>
-                            <span class="card-tag">Mobile App</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">ShopLane</h3>
-                            <div class="card-meta">E-Commerce Application &nbsp;·&nbsp; 2026</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card reveal" onclick="openProject('personal')" role="button" tabindex="0"
-                        aria-label="View project Design Explorations details">
-                        <div class="card-thumb">
-                            <img src="port.png" alt="Design Explorations Thumbnail" class="card-thumb-img"
-                                onerror="this.style.display='none'">
-                            <span class="card-label-large" aria-hidden="true">07</span>
-                            <span class="card-tag">Personal</span>
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Design Explorations</h3>
-                            <div class="card-meta">Concepts, Motion &amp; Studies &nbsp;·&nbsp; 2024–26</div>
-                            <div class="card-arrow" aria-hidden="true">↗</div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="stats-row reveal">
-                    <div class="stat-item">
-                        <span class="stat-num">10<sup>+</sup></span>
-                        <span class="stat-label">UI Screens Shipped</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">3<sup>+</sup></span>
-                        <span class="stat-label">Apps Developed</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">1<sup>+</sup></span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">MCA</span>
-                        <span class="stat-label">Graduate 2026</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="journey" class="section journey-section">
-            <div class="max-w">
-                <div class="section-header reveal">
-                    <span class="section-eyebrow">Professional Timeline</span>
-                    <h2 class="section-heading">My Development &amp;<br>Design Journey</h2>
-                    <p class="section-desc">A structured review of my experience, illustrating how I combine technical
-                        development with visual design thinking.</p>
-                </div>
-
-                <div class="journey-grid">
-
-                    <div class="journey-card reveal">
-                        <span class="journey-year">2025 — Present</span>
-                        <h3>KLoop</h3>
-                        <div class="role">UI/UX Designer</div>
-                        <p>Designed 10+ responsive web and desktop interfaces. Maintained core style guides and
-                            facilitated design-to-development handoffs using Figma tokens.</p>
-                    </div>
-
-                    <div class="journey-card reveal">
-                        <span class="journey-year">2025 </span>
-                        <h3>Fellow Founder</h3>
-                        <div class="role">Flutter Developer Intern</div>
-                        <p>Built and optimized 3+ cross-platform mobile apps. Handled state management logic, structured
-                            Firebase integrations, and improved app load times.</p>
-                    </div>
-
-                    <div class="journey-card reveal">
-                        <span class="journey-year">2024 — 2026</span>
-                        <h3>D.D.G.D. Vaishnav College</h3>
-                        <div class="role">MCA Candidate (CGPA: 8.4)</div>
-                        <p>Deepened understanding of computer graphics, database architecture, network protocols, and
-                            object-oriented programming.</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section">
-            <div class="max-w">
-                <div class="about-grid">
-
-                    <div class="reveal">
-                        <div class="about-avatar">
-                            <img src="d.jpeg" alt="Dhanush Kumar Portrait" class="avatar-img">
-                            <div class="avatar-badge">
-                                <span class="avatar-badge-label">Based in</span>
-                                <div class="avatar-badge-value">Chennai, India </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="reveal">
-                        <span class="section-eyebrow">About Me</span>
-                        <h2 class="section-heading">Design is how it works,<br>not just how it looks.</h2>
-
-                        <p class="about-bio">
-                            I am <strong>Dhanush Kumar</strong>, a UI/UX Designer and Creative Developer based in
-                            Chennai. I build digital interfaces that aim to be clean, intuitive, and visually balanced.
-                            Through my academic background in computer applications and industry practice, I link visual
-                            ideas directly with working code.
-                        </p>
-                        <p class="about-bio">
-                            I believe in systematic layouts, proper typographic systems, and smooth micro-interactions
-                            that assist the user without creating unnecessary visual noise.
-                        </p>
-
-                        <span class="section-eyebrow" style="margin-top:24px; display:block;">Software &amp;
-                            Tools</span>
-                        <div class="tools-grid">
-                            <div class="tool-chip"><span class="tool-dot"></span>Figma</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>Adobe XD</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>Photoshop</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>Premiere Pro</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>Flutter</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>Python</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>ReactJS</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>Firebase</div>
-                            <div class="tool-chip"><span class="tool-dot"></span>HTML/CSS</div>
-                        </div>
-
-                        <span class="section-eyebrow" style="display:block;">Core Skills</span>
-                        <div class="skills-list">
-                            <div class="skill-row">
-                                <span class="skill-name">UI/UX Design</span>
-                                <div class="skill-bar-bg" aria-hidden="true">
-                                    <div class="skill-bar-fill" style="width:95%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-name">Figma Prototyping</span>
-                                <div class="skill-bar-bg" aria-hidden="true">
-                                    <div class="skill-bar-fill" style="width:92%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-name">Flutter Apps</span>
-                                <div class="skill-bar-bg" aria-hidden="true">
-                                    <div class="skill-bar-fill" style="width:82%"></div>
-                                </div>
-                            </div>
-                            <div class="skill-row">
-                                <span class="skill-name">Frontend Dev</span>
-                                <div class="skill-bar-bg" aria-hidden="true">
-                                    <div class="skill-bar-fill" style="width:85%"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <span class="section-eyebrow" style="display:block;">Available For</span>
-                        <div class="avail-row">
-                            <span class="avail-tag green">✓ Freelance Work</span>
-                            <span class="avail-tag">◌ Full-time Roles</span>
-                            <span class="avail-tag">⬡ Collaborations</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact">
-            <div class="max-w contact-inner reveal">
-                <span class="section-eyebrow">Get In Touch</span>
-                <h2 class="section-heading">Let's Build Something<br>Together</h2>
-
-                <a href="mailto:dhanushkumarr1508@gmail.com" class="contact-email">dhanushkumarr1508@gmail.com</a>
-
-                <div class="social-row">
-                    <a href="https://github.com/raghull15" target="_blank" rel="noopener" class="social-btn"
-                        aria-label="GitHub Profile">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/dhanush-kumar-427a0526a" target="_blank" rel="noopener"
-                        class="social-btn" aria-label="LinkedIn Profile">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#0E76A8">
-                            <path
-                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
-                        </svg>
-                    </a>
-                    <a href="tel:+919940282826" class="social-btn" aria-label="Call Dhanush Kumar">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                        </svg>
-                    </a>
-                </div>
-                <p style="color:var(--text-secondary); font-size:.82rem; margin-top:8px;">+91 99402 82826 &nbsp;·&nbsp;
-                    Chennai, Tamil Nadu, India</p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="max-w">
-            <span>&copy; 2025 Dhanush Kumar. All rights reserved.</span>
-            <span>Designed &amp; Developed in Chennai</span>
-            <span><a href="mailto:dhanushkumarr1508@gmail.com">dhanushkumarr1508@gmail.com</a></span>
-        </div>
-    </footer>
-
-    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-label="Project Details">
-        <div class="modal-box" id="modalBox">
-            <button class="modal-close" onclick="closeProject()" aria-label="Close Project Details Dialog">✕</button>
-            <div id="modalContent"></div>
-        </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="marquee-row" id="marqueeRow2">
+      <div class="marquee-card"><img src="shoplane.png" alt="ShopLane"></div>
+      <div class="marquee-card"><img src="aura.png" alt="Ai-chatbot"></div>
+      <div class="marquee-card"><img src="civil.png" alt="KLoop"></div>
+      <div class="marquee-card"><img src="donor.png" alt="Donor"></div>
+
+    </div>
+
+  </section>
+
+  <section class="about-section" id="about">
+    <img
+      src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
+      alt="3D Decorative Moon" class="about-3d-icon about-3d-1 fade-in">
+    <img
+      src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
+      alt="3D Decorative Sphere" class="about-3d-icon about-3d-2 fade-in">
+    <img
+      src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
+      alt="3D Decorative Cube" class="about-3d-icon about-3d-3 fade-in">
+    <img
+      src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
+      alt="3D Decorative Group" class="about-3d-icon about-3d-4 fade-in">
+
+    <h2 class="about-heading hero-heading fade-in">ABOUT ME</h2>
+
+    <div class="about-text-container" id="aboutText">
+    </div>
+
+    <a href="mailto:dhanushkumarr1508@gmail.com" onclick="openContact(event)" class="btn-contact magnet-btn fade-in">Contact Me</a>
+  </section>
+
+  <section class="services-section" id="services">
+    <h2 class="services-heading fade-in">SERVICES</h2>
+    <div class="services-list">
+      <div class="service-item fade-in">
+        <div class="service-num">01</div>
+        <div class="service-content">
+          <h3 class="service-title">UI/UX DESIGN</h3>
+          <p class="service-desc">Crafting intuitive, user-centered digital interfaces with clean visual hierarchy,
+            wireframes, and design systems for web and mobile applications.</p>
+        </div>
+      </div>
+
+      <div class="service-item fade-in">
+        <div class="service-num">02</div>
+        <div class="service-content">
+          <h3 class="service-title">FIGMA PROTOTYPING</h3>
+          <p class="service-desc">Building interactive high-fidelity prototypes with component libraries, smooth
+            micro-interactions, and developer hand-off specs.</p>
+        </div>
+      </div>
+
+      <div class="service-item fade-in">
+        <div class="service-num">03</div>
+        <div class="service-content">
+          <h3 class="service-title">FLUTTER DEVELOPMENT</h3>
+          <p class="service-desc">Developing cross-platform mobile apps for Android and iOS using Flutter, Dart,
+            Firebase backends, BLoC, and Provider state management.</p>
+        </div>
+      </div>
+
+      <div class="service-item fade-in">
+        <div class="service-num">04</div>
+        <div class="service-content">
+          <h3 class="service-title">FRONTEND DEVELOPMENT</h3>
+          <p class="service-desc">Translating visual designs into responsive HTML, CSS, JavaScript, and React interfaces
+            with smooth animations and accessibility.</p>
+        </div>
+      </div>
+
+      <div class="service-item fade-in">
+        <div class="service-num">05</div>
+        <div class="service-content">
+          <h3 class="service-title">DESIGN SYSTEMS & BRANDING</h3>
+          <p class="service-desc">Establishing cohesive visual brand identities, color palettes, typography scales, and
+            reusable component libraries for scalable products.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="projects">
+    <h2 class="projects-heading hero-heading fade-in">PROJECTS</h2>
+
+    <div class="projects-stack">
+      <div class="project-card-container" style="top: 100px;">
+        <div class="project-card-inner">
+          <div class="card-top-row">
+            <div class="card-top-left">
+              <span class="card-number">01</span>
+              <div class="card-info">
+                <span class="card-category">Mobile App • Personal Project</span>
+                <h3 class="card-name">ShareNear</h3>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="openProject('sharenear')">Live Project</button>
+          </div>
+
+          <div class="card-media-grid">
+            <div class="card-col-left">
+              <div class="card-img-box img-h-top" onclick="openProject('sharenear')">
+                <img src="finder.png" alt="ShareNear Screenshot 1">
+              </div>
+              <div class="card-img-box img-h-bot" onclick="openProject('sharenear')">
+                <img src="donor.png" alt="ShareNear Screenshot 2">
+              </div>
+            </div>
+            <div class="card-img-box img-h-tall" onclick="openProject('sharenear')">
+              <img src="login.png" alt="ShareNear Mockup">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="project-card-container" style="top: 130px;">
+        <div class="project-card-inner">
+          <div class="card-top-row">
+            <div class="card-top-left">
+              <span class="card-number">02</span>
+              <div class="card-info">
+                <span class="card-category">Dashboard • AI Platform</span>
+                <h3 class="card-name">Agentic Loop</h3>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="openProject('agenticloop')">Live Project</button>
+          </div>
+
+          <div class="card-media-grid">
+            <div class="card-col-left">
+              <div class="card-img-box img-h-top" onclick="openProject('agenticloop')">
+                <img src="alogin.png" alt="Agentic Loop Screenshot 1">
+              </div>
+              <div class="card-img-box img-h-bot" onclick="openProject('agenticloop')">
+                <img src="bsign.png" alt="Agentic Loop Screenshot 1">
+
+              </div>
+            </div>
+            <div class="card-img-box img-h-tall" onclick="openProject('agenticloop')">
+              <img src="agentic.png" alt="Agentic Loop Mockup">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="project-card-container" style="top: 160px;">
+        <div class="project-card-inner">
+          <div class="card-top-row">
+            <div class="card-top-left">
+              <span class="card-number">03</span>
+              <div class="card-info">
+                <span class="card-category">Web Design • Desktop Management</span>
+                <h3 class="card-name">Industrial E-Commerce</h3>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="openProject('ecommerce')">Live Project</button>
+          </div>
+
+          <div class="card-media-grid">
+            <div class="card-col-left">
+              <div class="card-img-box img-h-top" onclick="openProject('ecommerce')">
+                <img src="t.png" alt="Industrial E-Commerce Screenshot 1">
+              </div>
+              <div class="card-img-box img-h-tall" onclick="openProject('ecommerce')">
+                <img src="i.png" alt="Industrial E-Commerce Screenshot 2">
+              </div>
+
+            </div>
+            <div class="card-img-box img-v-tall" onclick="openProject('ecommerce')">
+              <img src="pro-ducts.png" alt="Industrial E-Commerce Mockup">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="project-card-container" style="top: 190px;">
+        <div class="project-card-inner">
+          <div class="card-top-row">
+            <div class="card-top-left">
+              <span class="card-number">04</span>
+              <div class="card-info">
+                <span class="card-category">UI/UX Design • Professional</span>
+                <h3 class="card-name">KLoop Client Interfaces</h3>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="openProject('kloop')">Live Project</button>
+          </div>
+
+          <div class="card-media-grid">
+            <div class="card-col-left">
+              <div class="card-img-box img-h-top" onclick="openProject('kloop')">
+                <img src="civilman.png" alt="KLoop Screenshot 1">
+              </div>
+              <div class="card-img-box img-h-tall" onclick="openProject('kloop')">
+                <img src="clogin.png" alt="KLoop Screenshot 1">
+              </div>
+            </div>
+            <div class="card-img-box img-h-tall" onclick="openProject('kloop')">
+              <img src="civil.png" alt="KLoop Mockup">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 5 -->
+      <div class="project-card-container" style="top: 220px;">
+        <div class="project-card-inner">
+          <div class="card-top-row">
+            <div class="card-top-left">
+              <span class="card-number">05</span>
+              <div class="card-info">
+                <span class="card-category">Flutter Project</span>
+                <h3 class="card-name">Shoplane E-Commerce</h3>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="openProject('shoplane')">Live Project</button>
+          </div>
+
+          <div class="card-media-grid">
+            <div class="card-col-left">
+              <div class="card-img-box img-h-top" onclick="openProject('shoplane')">
+                <img src="shoplane.png" alt="Shoplane Mockup 1">
+              </div>
+              <div class="card-img-box img-h-bot" onclick="openProject('shoplane')">
+                <img src="invoice.png" alt="Shoplane Mockup 2">
+              </div>
+            </div>
+            <div class="card-img-box img-h-tall" onclick="openProject('shoplane')">
+              <img src="lane.png" alt="Shoplane Mockup Main">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- card 6 -->
+      <div class="project-card-container" style="top: 250px;">
+        <div class="project-card-inner">
+          <div class="card-top-row">
+            <div class="card-top-left">
+              <span class="card-number">06</span>
+              <div class="card-info">
+                <span class="card-category">Product Design • Mobile App • Web Platform</span>
+                <h3 class="card-name">Moi - Digital Gift & Event Platform</h3>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="openProject('moi')">Live Project</button>
+          </div>
+
+          <div class="card-media-grid">
+            <div class="card-col-left">
+              <div class="card-img-box img-h-top" onclick="openProject('moi')">
+                <img src="m2.png" alt="MOI Screenshot 1">
+              </div>
+              <div class="card-img-box img-h-tall" onclick="openProject('moi')">
+                <img src="m.png" alt="MOI Screenshot 2">
+              </div>
+            </div>
+            <div class="card-img-box img-h-tall" onclick="openProject('moi')">
+              <img src="moi.png" alt="MOI Mockup Main">
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <section class="info-section" id="experience">
+    <div class="info-grid">
+      <div class="fade-in">
+        <h3 class="info-column-title">Experience</h3>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <h4 class="info-card-title">KLoop</h4>
+            <span class="info-card-year">2025 — Present</span>
+          </div>
+          <div class="info-card-sub">UI/UX Designer</div>
+          <p class="info-card-desc">Spearheaded end-to-end product design and user research for 10+ responsive web
+            applications, B2B dashboards, and desktop platforms. Established scalable Figma design systems, interactive
+            prototypes, and clear developer hand-off documentation that accelerated production workflows.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <h4 class="info-card-title">Fellow Founder</h4>
+            <span class="info-card-year">2025</span>
+          </div>
+          <div class="info-card-sub">Flutter Developer Intern</div>
+          <p class="info-card-desc">Engineered and shipped 3+ cross-platform mobile applications for Android and iOS
+            using Flutter and Dart. Architected robust state management using BLoC & Provider, integrated Firebase
+            real-time backends & Firestore, and delivered responsive, high-performance user interfaces.</p>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <h3 class="info-column-title">Education & Skills</h3>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <h4 class="info-card-title">MCA (Master of Computer Applications)</h4>
+            <span class="info-card-year">2024 — 2026</span>
+          </div>
+          <div class="info-card-sub">D.D.G.D. Vaishnav College • CGPA 8.4</div>
+          <p class="info-card-desc">Advanced software engineering, application architecture, front-end development, and
+            user interface design systems.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <h4 class="info-card-title">B.Sc. Computer Science</h4>
+            <span class="info-card-year">2021 — 2024</span>
+          </div>
+          <div class="info-card-sub">D.D.G.D. Vaishnav College • CGPA 7.6</div>
+          <p class="info-card-desc">Core foundation in computer science, algorithms, data structures, database
+            management systems (DBMS), and web technologies.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-header">
+            <h4 class="info-card-title">Core Technologies</h4>
+            <span class="info-card-year">Toolkit</span>
+          </div>
+          <p class="info-card-desc">Figma • Flutter • ReactJS • Firebase • HTML5/CSS3 • JavaScript (ES6+) • Python •
+            Bootstrap • Adobe Photoshop • Adobe XD</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2 class="contact-title hero-heading fade-in">LET'S WORK TOGETHER</h2>
+    <a href="mailto:dhanushkumarr1508@gmail.com" onclick="openContact(event)" class="contact-email fade-in">dhanushkumarr1508@gmail.com</a>
+    <br>
+    <a href="mailto:dhanushkumarr1508@gmail.com" onclick="openContact(event)" class="btn-contact magnet-btn fade-in">Get In Touch</a>
+  </section>
+
+  <footer class="footer-bar">
+    <div>© 2026 Dhanush Kumar. All rights reserved.</div>
+    <div>Based in Chennai, Tamil Nadu, India • +91 99402 82826</div>
+  </footer>
+
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="closeProject()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 
 </html>
