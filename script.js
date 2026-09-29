@@ -151,12 +151,12 @@ function openContact(e) {
       <form id="contactForm" onsubmit="submitContactForm(event)" style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
         <div>
           <label style="display: block; font-size: 0.75rem; color: #8E9DA8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">Your Name</label>
-          <input type="text" name="from_name" required placeholder="John Doe" style="width: 100%; padding: 12px 14px; background: #141414; border: 1px solid rgba(215,226,234,0.18); border-radius: 10px; color: #FFFFFF; font-family: inherit; font-size: 0.9rem; outline: none;">
+          <input type="text" name="from_name" required placeholder="Dhanush Kumar" style="width: 100%; padding: 12px 14px; background: #141414; border: 1px solid rgba(215,226,234,0.18); border-radius: 10px; color: #FFFFFF; font-family: inherit; font-size: 0.9rem; outline: none;">
         </div>
 
         <div>
           <label style="display: block; font-size: 0.75rem; color: #8E9DA8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">Your Email</label>
-          <input type="email" name="from_email" required placeholder="john@example.com" style="width: 100%; padding: 12px 14px; background: #141414; border: 1px solid rgba(215,226,234,0.18); border-radius: 10px; color: #FFFFFF; font-family: inherit; font-size: 0.9rem; outline: none;">
+          <input type="email" name="from_email" required placeholder="Dhanush@example.com" style="width: 100%; padding: 12px 14px; background: #141414; border: 1px solid rgba(215,226,234,0.18); border-radius: 10px; color: #FFFFFF; font-family: inherit; font-size: 0.9rem; outline: none;">
         </div>
 
         <div>
